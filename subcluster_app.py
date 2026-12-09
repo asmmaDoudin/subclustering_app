@@ -133,10 +133,28 @@ def umap_scatter(coords, labels, title, highlight=None, ncol_legend=None, size=N
 # ============================================================
 
 st.sidebar.title("Subcluster explorer")
-path = st.sidebar.text_input("h5ad file", DEFAULT_PATH)
-if not Path(path).exists():
-    st.error(f"File not found: {path}")
-    st.stop()
+# --- Dataset picker: every .h5ad next to the app or in data/ ---
+APP_DIR = Path(__file__).parent
+data_files = sorted({*APP_DIR.glob("*.h5ad"), *APP_DIR.glob("data/*.h5ad")})
+
+if data_files:
+    path = str(st.sidebar.selectbox(
+        "Dataset",
+        data_files,
+        format_func=lambda p: p.stem.replace("_app", "").replace("_", " "),  # "M1 macrophages"
+    ))
+else:
+    path = st.sidebar.text_input("h5ad file", DEFAULT_PATH)
+    if not Path(path).exists():
+        st.error(f"File not found: {path}")
+        st.stop()
+
+# Clear old results when the dataset changes
+if st.session_state.get("dataset") != path:
+    for k in ("sub", "sub_sig", "resolutions", "res", "deg"):
+        st.session_state.pop(k, None)
+    st.session_state["dataset"] = path
+
 adata = load_adata(path)
 
 obs_cat = [c for c in adata.obs.columns
