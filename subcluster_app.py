@@ -22,7 +22,7 @@ import pandas as pd
 import scanpy as sc
 import streamlit as st
 
-DEFAULT_PATH = "data/macrophages_app.h5ad"
+DEFAULT_PATH = "M1_macrophages_app.h5ad"
 QC_CANDIDATES = ["n_genes_by_counts", "total_counts", "pct_counts_mt", "pct_counts_ribo",
                  "n_genes", "n_counts", "doublet_score", "scrublet_score"]
 
