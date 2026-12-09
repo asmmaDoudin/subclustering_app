@@ -198,8 +198,8 @@ with tab_over:
     m1.metric("Selected cells", f"{mask.sum():,}")
     m2.metric("% of dataset", f"{mask.mean() * 100:.1f}%")
     m3.metric("Cell types", len(types))
-    if sample_col:
-        m4.metric("Samples", adata.obs.loc[mask, sample_col].nunique())
+    if sample_col and sample_col in adata.obs.columns:
+        m4.metric("Samples", int(adata.obs[sample_col][mask].nunique()))
 
     if "X_umap" in adata.obsm:
         labels = np.where(mask, adata.obs[ct_col].astype(str), "Other")
