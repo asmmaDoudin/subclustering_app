@@ -163,7 +163,7 @@ ct_col = st.sidebar.selectbox(
     "Cell type column", obs_cat,
     index=obs_cat.index("merged_cell_type") if "merged_cell_type" in obs_cat else 0)
 all_types = sorted(adata.obs[ct_col].astype(str).unique())
-types = st.sidebar.multiselect("Cell types", all_types, default=all_types[:1])
+types = st.sidebar.multiselect("Cell types", all_types, default=all_types)
 
 none = "(none)"
 group_col = st.sidebar.selectbox(
@@ -175,7 +175,15 @@ sample_col = st.sidebar.selectbox(
     "Sample column", [none] + obs_cat,
     index=(obs_cat.index(sample_guess) + 1) if sample_guess else 0)
 group_col = None if group_col == none else group_col
+sample_col = None if sample_col == none else sample_col
+# Ignore a selection that does not exist in this dataset
+group_col = group_col if group_col in adata.obs.columns else None
+sample_col = sample_col if sample_col in adata.obs.columns else None
 
+use_raw = st.sidebar.checkbox("Use adata.raw for DE and plots", value=False,
+                              disabled=adata.raw is None,
+                              help="Off = adata.X (log-normalised in your object).")
+use_raw = bool(use_raw and adata.raw is not None)
 
 st.sidebar.caption(f"{adata.n_obs:,} cells · {adata.n_vars:,} genes")
 if not types:
