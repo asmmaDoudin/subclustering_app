@@ -1,10 +1,10 @@
-streamlit>=1.36
-scanpy>=1.10,<1.12
-anndata>=0.10,<0.12
-pandas<3
-numpy<2.3
-scipy
-matplotlib
+streamlit
+scanpy
+anndata
 leidenalg
 igraph
+matplotlib
+pandas
+numpy
+scipy
 openpyxl
