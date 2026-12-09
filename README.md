@@ -15,4 +15,3 @@ The app loads `data/macrophages_app.h5ad` by default (change the path in the sid
 Required in the h5ad: `obsm["X_scVI"]`, `obsm["X_umap"]`, log-normalised `X`,
 and a cell type column in `obs` (`cell_type` or `merged_cell_type`).
 
-Data are private and must not be shared outside the project.
