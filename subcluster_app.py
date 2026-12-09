@@ -175,11 +175,7 @@ sample_col = st.sidebar.selectbox(
     "Sample column", [none] + obs_cat,
     index=(obs_cat.index(sample_guess) + 1) if sample_guess else 0)
 group_col = None if group_col == none else group_col
-sample_col = None if sample_col == none else sample_col
 
-use_raw = st.sidebar.checkbox("Use adata.raw for DE and plots", value=False,
-                              disabled=adata.raw is None,
-                              help="Off = adata.X (log-normalised in your object).")
 
 st.sidebar.caption(f"{adata.n_obs:,} cells · {adata.n_vars:,} genes")
 if not types:
